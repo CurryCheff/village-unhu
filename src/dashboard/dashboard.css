@@ -1,0 +1,11 @@
+/* Tailwind for the dashboard only.
+   - No preflight (Tailwind's global reset), so public-page elements are never restyled.
+   - source(none) + @source: Tailwind only scans files in src/dashboard/, so it only generates
+     classes the dashboard actually uses, never ones from the public pages.
+   - This file is imported only by the lazy-loaded dashboard, so it isn't in the public CSS bundle.
+   Note: styles.css is unlayered, so its element rules (h1, a, button…) beat Tailwind utilities
+   on dashboard elements. If a dashboard style won't apply, that's why. */
+@layer theme, base, components, utilities;
+@import 'tailwindcss/theme.css' layer(theme);
+@import 'tailwindcss/utilities.css' layer(utilities) source(none);
+@source './';

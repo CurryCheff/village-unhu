@@ -7,6 +7,7 @@ import { site } from './content/site';
 
 const ApplyPage = React.lazy(() => import('./pages/ApplyPage'));
 const ArtistPage = React.lazy(() => import('./pages/ArtistPage'));
+const DashboardPage = React.lazy(() => import('./dashboard/DashboardPage'));
 
 function JsonLd({ data }) {
   return <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(data) }} />;
@@ -61,6 +62,14 @@ export default function App() {
           element={(
             <Suspense fallback={<PageSkeleton variant="artist" />}>
               <ArtistPage />
+            </Suspense>
+          )}
+        />
+        <Route
+          path="/dashboard/*"
+          element={(
+            <Suspense fallback={null}>
+              <DashboardPage />
             </Suspense>
           )}
         />

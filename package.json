@@ -16,6 +16,8 @@
     "react-router-dom": "^7.18.5"
   },
   "devDependencies": {
+    "@tailwindcss/vite": "^4.3.5",
+    "tailwindcss": "^4.3.5",
     "vite": "^5.4.0"
   }
 }
