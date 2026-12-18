@@ -1,0 +1,11 @@
+// Cloudflare Workers static assets: serves the Vite build output. There's no Worker script.
+// Docs: https://developers.cloudflare.com/workers/static-assets/routing/single-page-application/
+{
+  "name": "village-unhu",
+  "compatibility_date": "2026-12-17",
+  "assets": {
+    "directory": "./dist",
+    // Unknown paths (/apply, /artists/<slug>, /dashboard/...) return index.html so React Router can handle them.
+    "not_found_handling": "single-page-application"
+  }
+}
