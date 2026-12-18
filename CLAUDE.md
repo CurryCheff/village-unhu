@@ -4,7 +4,7 @@
 
 - React + Vite (existing static site, keep its build tool). Supabase for Postgres, Auth, Storage, Edge Functions.
 - Styling: the public site uses plain CSS (styles.css). Do not touch it for dashboard work. Tailwind v4 is used ONLY in src/dashboard/, via src/dashboard/dashboard.css (no preflight, scans src/dashboard only, lazy-loaded). Never import Tailwind anywhere else.
-- Hosting: Cloudflare Workers (static assets). Domain villageunhu.com is in the CLIENT account.
+- Hosting: Cloudflare Workers (static assets), confirmed 18 Dec 2026. Config in wrangler.jsonc (SPA fallback on); every push to main auto-deploys. Domain villageunhu.com is in the CLIENT account.
 
 ## Hard rules (never break these)
 
