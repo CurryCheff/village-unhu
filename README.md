@@ -10,7 +10,7 @@ This project sends form submissions through Web3Forms.
 2. Copy `.env.example` to `.env.local` and add your key:
    `VITE_WEB3FORMS_KEY=your_access_key_here`
 3. For local development, keep the key in `.env.local` and do not commit it.
-4. On Vercel, add the same variable in Project Settings → Environment Variables as `VITE_WEB3FORMS_KEY`.
+4. On the host (Cloudflare Workers), add the same variable as a build variable named `VITE_WEB3FORMS_KEY`. Vite reads it at build time.
 5. For hCaptcha spam protection, use the Web3Forms-supported site key:
    `50b2fe65-b00b-4b9e-ad62-3ba471098be2`
 
