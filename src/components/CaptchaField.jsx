@@ -9,8 +9,9 @@ export default function CaptchaField({ value, onChange, error, resetSignal = 0, 
   const [retryCount, setRetryCount] = useState(0);
   const [isLoaded, setIsLoaded] = useState(false);
 
+  // resetCaptcha() clears the widget without reloading its iframe, so onLoad won't fire again:
+  // keep isLoaded as it is. The skeleton is only for the first load.
   useEffect(() => {
-    setIsLoaded(false);
     if (resetSignal > 0 && captchaRef.current && typeof captchaRef.current.resetCaptcha === 'function') {
       captchaRef.current.resetCaptcha();
     }
