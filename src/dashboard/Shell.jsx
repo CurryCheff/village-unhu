@@ -1,10 +1,10 @@
 import React from 'react';
-import { NavLink } from 'react-router-dom';
+import { NavLink, useLocation } from 'react-router-dom';
 import { useAuth } from './AuthProvider';
 import Icon from './icons';
 import { Notice, useSubmit } from './ui';
 
-const navItem = 'flex min-h-12 w-full cursor-pointer items-center gap-3 rounded-12 border-0 px-3.5 text-left font-sans text-16 no-underline hover:bg-nav-hover';
+const navItem = 'press flex min-h-12 w-full cursor-pointer items-center gap-3 rounded-12 border-0 px-3.5 text-left font-sans text-16 no-underline hover:bg-nav-hover active:bg-accent';
 
 export function SignOutButton() {
   const { logOut } = useAuth();
@@ -25,6 +25,7 @@ export function SignOutButton() {
 // mockup's columns stop fitting; below that the sidebar goes on top.
 export default function Shell({ children }) {
   const { name, role, user } = useAuth();
+  const { pathname } = useLocation();
   const displayName = name ?? user.email;
   const initials = name ? name.split(/\s+/).map((word) => word.charAt(0)).join('').slice(0, 2) : displayName.charAt(0);
 
@@ -49,7 +50,8 @@ export default function Shell({ children }) {
         </div>
         <SignOutButton />
       </nav>
-      <main className="flex min-w-0 flex-1 flex-col gap-7 px-4 pt-8 pb-20 sm:px-12 sm:pt-10">{children}</main>
+      {/* The key replays the fade when someone moves to another section. */}
+      <main key={pathname} className="enter flex min-w-0 flex-1 flex-col gap-7 px-4 pt-8 pb-20 sm:px-12 sm:pt-10">{children}</main>
     </div>
   );
 }

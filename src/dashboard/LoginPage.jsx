@@ -14,7 +14,7 @@ export default function LoginPage() {
 
   return (
     <Screen title="Welcome back" intro="Sign in to look after the Village Unhu website.">
-      {sessionEnded && !error && <Notice>You’ve been signed out to keep your account safe. Please sign in again.</Notice>}
+      {sessionEnded && !error && <Notice tone="neutral">You’ve been signed out to keep your account safe. Please sign in again.</Notice>}
       {error && <Notice tone="error">{error}</Notice>}
       <form onSubmit={submit} className="flex flex-col gap-5">
         <Field label="Email" name="email" type="email" autoComplete="username" placeholder="you@example.com" />

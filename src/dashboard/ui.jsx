@@ -33,7 +33,7 @@ export function Button({ busy = false, type = 'button', children, ...props }) {
     <button
       type={type}
       disabled={busy}
-      className="min-h-13 w-full cursor-pointer rounded-14 border-0 bg-primary px-7 font-sans text-17 font-semibold text-surface hover:bg-primary-dark disabled:cursor-wait disabled:opacity-60"
+      className="press min-h-13 w-full cursor-pointer rounded-14 border-0 bg-primary px-7 font-sans text-17 font-semibold text-surface hover:bg-primary-dark active:bg-primary-press disabled:cursor-wait disabled:opacity-60"
       {...props}
     >
       {busy ? 'Please wait…' : children}
@@ -41,21 +41,24 @@ export function Button({ busy = false, type = 'button', children, ...props }) {
   );
 }
 
-const ghost = 'inline-flex min-h-11 cursor-pointer items-center self-start rounded-10 border-0 bg-transparent px-3 font-sans text-15 font-semibold text-primary-dark no-underline hover:bg-ghost-hover';
+const ghost = 'press inline-flex min-h-11 cursor-pointer items-center self-start rounded-10 border-0 bg-transparent px-3 font-sans text-15 font-semibold text-primary-dark no-underline hover:bg-ghost-hover active:bg-accent';
 
 export function GhostLink({ to, children }) {
   return <Link to={to} className={ghost}>{children}</Link>;
 }
 
-export function Notice({ tone = 'info', children }) {
-  const error = tone === 'error';
+const notices = {
+  success: { icon: 'check', box: 'border-accent-line bg-accent text-primary-dark', text: 'text-ink-soft' },
+  neutral: { icon: 'info', box: 'border-line-strong bg-neutral-tint text-neutral', text: 'text-ink-soft' },
+  error: { icon: 'alert', box: 'border-danger-line bg-danger-tint text-danger', text: 'text-danger-ink' },
+};
+
+export function Notice({ tone = 'success', children }) {
+  const { icon, box, text } = notices[tone];
   return (
-    <div
-      role={error ? 'alert' : 'status'}
-      className={`flex items-start gap-3.5 rounded-16 border px-5.5 py-4.5 ${error ? 'border-danger-line bg-danger-tint text-danger' : 'border-accent-line bg-accent text-primary-dark'}`}
-    >
-      <Icon name={error ? 'alert' : 'check'} size={24} />
-      <p className={`text-15 leading-normal wrap-anywhere ${error ? 'text-danger-ink' : 'text-ink-soft'}`}>{children}</p>
+    <div role={tone === 'error' ? 'alert' : 'status'} className={`enter flex items-start gap-3.5 rounded-16 border px-5.5 py-4.5 ${box}`}>
+      <Icon name={icon} size={24} />
+      <p className={`text-15 leading-normal wrap-anywhere ${text}`}>{children}</p>
     </div>
   );
 }
@@ -69,7 +72,7 @@ export function Field({ label, hint, ...props }) {
         id={id}
         aria-describedby={hint ? `${id}-hint` : undefined}
         required
-        className="min-h-12.5 w-full rounded-12 border border-line-strong bg-surface px-3.5 py-0 font-sans text-16 text-ink"
+        className="min-h-12.5 w-full rounded-12 border border-field bg-surface px-3.5 py-0 font-sans text-16 text-ink"
         {...props}
       />
       {hint && <p id={`${id}-hint`} className="text-15 leading-normal text-muted">{hint}</p>}

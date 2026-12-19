@@ -13,7 +13,8 @@
 /* The design system, taken value for value from the dashboard mockup. Tailwind's own colours,
    fonts, text sizes, radii and shadows are switched off, so only these exist. Spacing uses
    Tailwind's 4px steps, which cover every size in the mockup (3.5 = 14px, 13 = 52px).
-   text-15 and rounded-12 are named after their size in px. The mockup has no shadows. */
+   text-15 and rounded-12 are named after their size in px. The mockup has no shadows;
+   shadow-lift is only for the hover lift below. */
 @theme {
   --color-*: initial;
   --font-*: initial;
@@ -34,10 +35,12 @@
   --color-muted: #5C6860;
   --color-line: #E4E7E2;
   --color-line-soft: #EEF0EC;      /* between rows in a list */
-  --color-line-strong: #C9CFC9;    /* inputs and outlined buttons */
+  --color-line-strong: #C9CFC9;    /* outlined buttons and grey boxes */
+  --color-field: #868E87;          /* input borders: the mockup's #C9CFC9 is too faint (needs 3:1) */
 
   --color-primary: #3F6B4F;
   --color-primary-dark: #2F5A40;   /* hover, and green text */
+  --color-primary-press: #264A35;  /* not in the mockup: one step darker than hover */
   --color-accent: #E8F0EA;
   --color-accent-line: #D3E2D8;
   --color-ghost-hover: #F2F5F1;
@@ -45,6 +48,8 @@
   --color-avatar: #DCE8DF;
   --color-avatar-ink: #2F3B34;
 
+  --color-neutral: #4C5750;
+  --color-neutral-tint: #ECEEEC;
   --color-warning: #7A4B00;
   --color-warning-ink: #4A3A1C;
   --color-warning-tint: #FBEFD5;
@@ -77,7 +82,63 @@
   --radius-20: 20px;    /* cards */
   --radius-24: 24px;    /* the sign-in card */
   --radius-pill: 999px; /* filter tabs, chips, counters */
+
+  --shadow-lift: 0 6px 16px rgb(31 42 36 / 0.08);
 }
+
+/* Motion: 150-250ms, and never the only sign that something changed. People who ask their device
+   for reduced motion get the same colours and content straight away, with no movement.
+   Put these on things that change because of a tap, not on lists that re-render often. */
+
+/* Buttons and menu items. Pair with an active:bg-… colour, which shows on touch screens too. */
+@utility press {
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+  @media (prefers-reduced-motion: no-preference) {
+    transition: background-color 150ms ease-out, color 150ms ease-out, scale 150ms ease-out;
+    &:active:not(:disabled) { scale: 0.98; }
+  }
+}
+
+/* Clickable cards and rows: lift under a mouse, darken and settle when pressed. */
+@utility lift {
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+  @media (hover: hover) {
+    &:hover { box-shadow: var(--shadow-lift); }
+  }
+  &:active { background-color: var(--color-ghost-hover); box-shadow: none; }
+  @media (prefers-reduced-motion: no-preference) {
+    transition: background-color 150ms ease-out, box-shadow 200ms ease-out, translate 200ms ease-out, scale 150ms ease-out;
+    @media (hover: hover) {
+      &:hover { translate: 0 -2px; }
+    }
+    &:active { translate: 0 0; scale: 0.99; }
+  }
+}
+
+/* Fade and slide up once, when added to the page: sections, messages, toasts.
+   It moves with translate, so centre toasts with margins rather than -translate-x-1/2. */
+@utility enter {
+  @media (prefers-reduced-motion: no-preference) { animation: enter 200ms ease-out; }
+}
+
+/* Fade out before removal, such as an approval that was just dealt with. Remove the element on
+   animationend: with reduced motion it still fires, after 1ms. */
+@utility leave {
+  pointer-events: none;
+  animation: leave 1ms ease-in forwards;
+  @media (prefers-reduced-motion: no-preference) { animation-duration: 200ms; }
+}
+
+/* A count that changed. Use key={count} so React replaces the badge and the pop replays. */
+@utility pop {
+  @media (prefers-reduced-motion: no-preference) { animation: pop 250ms ease-out; }
+}
+
+@keyframes enter { from { opacity: 0; translate: 0 8px; } }
+@keyframes leave { to { opacity: 0; } }
+@keyframes pop { 40% { scale: 1.2; } }
 
 /* Cancel the public site's page background, paper grain and focus halo while a dashboard
    screen is open. */
