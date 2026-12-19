@@ -3,9 +3,84 @@
    - source(none) + @source: Tailwind only scans files in src/dashboard/, so it only generates
      classes the dashboard actually uses, never ones from the public pages.
    - This file is imported only by the lazy-loaded dashboard, so it isn't in the public CSS bundle.
-   Note: styles.css is unlayered, so its element rules (h1, a, button…) beat Tailwind utilities
-   on dashboard elements. If a dashboard style won't apply, that's why. */
+   - important: styles.css is unlayered, so its element rules (input, label, h1, a…) would
+     otherwise beat Tailwind utilities on dashboard elements. */
 @layer theme, base, components, utilities;
 @import 'tailwindcss/theme.css' layer(theme);
-@import 'tailwindcss/utilities.css' layer(utilities) source(none);
+@import 'tailwindcss/utilities.css' layer(utilities) source(none) important;
 @source './';
+
+/* The design system, taken value for value from the dashboard mockup. Tailwind's own colours,
+   fonts, text sizes, radii and shadows are switched off, so only these exist. Spacing uses
+   Tailwind's 4px steps, which cover every size in the mockup (3.5 = 14px, 13 = 52px).
+   text-15 and rounded-12 are named after their size in px. The mockup has no shadows. */
+@theme {
+  --color-*: initial;
+  --font-*: initial;
+  --text-*: initial;
+  --radius-*: initial;
+  --shadow-*: initial;
+
+  --font-sans: 'Inter', system-ui, sans-serif;
+  --font-serif: 'Fraunces', Georgia, serif;
+  --font-weight-normal: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+
+  --color-page: #FAFAF7;
+  --color-surface: #FFFFFF;
+  --color-ink: #1F2A24;
+  --color-ink-soft: #3C4841;
+  --color-muted: #5C6860;
+  --color-line: #E4E7E2;
+  --color-line-soft: #EEF0EC;      /* between rows in a list */
+  --color-line-strong: #C9CFC9;    /* inputs and outlined buttons */
+
+  --color-primary: #3F6B4F;
+  --color-primary-dark: #2F5A40;   /* hover, and green text */
+  --color-accent: #E8F0EA;
+  --color-accent-line: #D3E2D8;
+  --color-ghost-hover: #F2F5F1;
+  --color-nav-hover: #EEF2EF;
+  --color-avatar: #DCE8DF;
+  --color-avatar-ink: #2F3B34;
+
+  --color-warning: #7A4B00;
+  --color-warning-ink: #4A3A1C;
+  --color-warning-tint: #FBEFD5;
+  --color-warning-line: #EBD6A4;
+  --color-danger: #8A3B28;
+  --color-danger-ink: #4A2A20;
+  --color-danger-tint: #F7E4DE;
+  --color-danger-line: #E5BFB3;
+
+  --text-13: 0.8125rem;
+  --text-14: 0.875rem;
+  --text-15: 0.9375rem;
+  --text-16: 1rem;
+  --text-17: 1.0625rem;
+  --text-18: 1.125rem;
+  --text-20: 1.25rem;
+  --text-22: 1.375rem;
+  --text-24: 1.5rem;
+  --text-26: 1.625rem;
+  --text-28: 1.75rem;
+  --text-32: 2rem;
+  --text-34: 2.125rem;
+  --text-38: 2.375rem;
+  --text-56: 3.5rem;
+
+  --radius-10: 10px;    /* small buttons */
+  --radius-12: 12px;    /* inputs, buttons, menu items */
+  --radius-14: 14px;    /* large buttons, toasts */
+  --radius-16: 16px;    /* status messages, photo cards */
+  --radius-20: 20px;    /* cards */
+  --radius-24: 24px;    /* the sign-in card */
+  --radius-pill: 999px; /* filter tabs, chips, counters */
+}
+
+/* Cancel the public site's page background, paper grain and focus halo while a dashboard
+   screen is open. */
+body:has(.dashboard) { background: var(--color-page); }
+body:has(.dashboard)::before { content: none; }
+.dashboard :focus-visible { outline: 2px solid var(--color-primary); outline-offset: 2px; box-shadow: none; }

@@ -1,9 +1,9 @@
 import React from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { useNavigate } from 'react-router-dom';
 import { linkFailed, setPassword } from '../data/auth';
 import { useAuth } from './AuthProvider';
 import { isStrongPassword, PASSWORD_RULE } from './authMessages';
-import { Button, Loading, Notice, PasswordField, Screen, TextLink, useSubmit } from './ui';
+import { Button, GhostLink, Loading, Notice, PasswordField, Screen, useSubmit } from './ui';
 
 // Where invite and reset emails land. Opening the link logs the person in, so all that is left
 // is choosing a password.
@@ -28,16 +28,17 @@ export default function SetPasswordPage() {
 
   if (linkFailed || !session) {
     return (
-      <Screen title="This link doesn’t work any more">
-        <p className="text-stone-700">Links in our emails work once and run out after a while. Ask for a new one to carry on.</p>
-        <TextLink><Link to="/forgot-password">Send me a new link</Link></TextLink>
+      <Screen
+        title="This link doesn’t work any more"
+        intro="Links in our emails work once and run out after a while. Ask for a new one to carry on."
+      >
+        <GhostLink to="/forgot-password">Send me a new link</GhostLink>
       </Screen>
     );
   }
 
   return (
-    <Screen title="Choose a password">
-      <p className="break-words text-stone-700">For {session.user.email}</p>
+    <Screen title="Choose a password" intro={`For ${session.user.email}`}>
       {error && <Notice tone="error">{error}</Notice>}
       <form onSubmit={submit} className="flex flex-col gap-5">
         <PasswordField label="New password" name="password" autoComplete="new-password" hint={PASSWORD_RULE} />

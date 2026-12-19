@@ -1,7 +1,7 @@
 import React from 'react';
 import { Navigate, Outlet, useLocation } from 'react-router-dom';
 import { useAuth } from './AuthProvider';
-import LogOutButton from './LogOutButton';
+import Shell, { SignOutButton } from './Shell';
 import { Button, Loading, Screen } from './ui';
 
 // Decides what to show. The database's Row Level Security is what protects the data.
@@ -15,19 +15,17 @@ export default function ProtectedRoute() {
 
   if (accountFailed) {
     return (
-      <Screen title="We couldn’t load your account">
-        <p className="text-stone-700">Check your internet connection and try again.</p>
+      <Screen title="We couldn’t load your account" intro="Check your internet connection and try again.">
         <Button onClick={retryAccount}>Try again</Button>
       </Screen>
     );
   }
   if (!role) {
     return (
-      <Screen title="Your account isn’t ready yet">
-        <p className="text-stone-700">Please contact Village Unhu so we can finish setting it up.</p>
-        <LogOutButton />
+      <Screen title="Your account isn’t ready yet" intro="Please contact Village Unhu so we can finish setting it up.">
+        <SignOutButton />
       </Screen>
     );
   }
-  return <Outlet />;
+  return <Shell><Outlet /></Shell>;
 }

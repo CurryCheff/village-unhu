@@ -7,7 +7,11 @@ import './dashboard.css';
 export function DashboardLayout() {
   return (
     <AuthProvider>
-      <Outlet />
+      {/* Fraunces already comes with the public site (index.html); only the dashboard needs Inter. */}
+      <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" />
+      <div className="dashboard flex min-h-screen flex-col bg-page font-sans text-16 leading-[normal] text-ink">
+        <Outlet />
+      </div>
     </AuthProvider>
   );
 }

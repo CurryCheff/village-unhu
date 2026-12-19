@@ -1,16 +1,22 @@
 import React, { useId, useState } from 'react';
+import { Link } from 'react-router-dom';
 import { errorMessage } from './authMessages';
+import Icon from './icons';
 
-// Shared pieces for the login screens. styles.css wins over Tailwind on bare elements
-// (see dashboard.css), so spacing uses flex gaps and link colours sit on the parent.
+// Shared pieces for the dashboard screens, matching the mockup's sign-in page.
 
-export function Screen({ title, children }) {
+// A centred card, for every screen outside the sidebar layout.
+export function Screen({ title, intro, children }) {
   return (
-    <main className="flex min-h-screen flex-col items-center bg-stone-50 px-4 py-10 sm:justify-center">
-      <div className="flex w-full max-w-md flex-col gap-6 rounded-2xl border border-stone-200 bg-white p-6 shadow-sm sm:p-8">
-        <div className="flex flex-col gap-1">
-          <p className="text-sm font-medium uppercase tracking-wide text-emerald-700">Village Unhu</p>
-          <h1 className="text-3xl font-semibold text-stone-900">{title}</h1>
+    <main className="flex flex-1 items-center justify-center px-4 py-12 sm:px-6">
+      <div className="flex w-full max-w-110 flex-col gap-5 rounded-24 border border-line bg-surface p-6 sm:p-10">
+        <div className="flex items-center gap-3">
+          <span className="flex text-primary"><Icon name="leaf" size={36} /></span>
+          <span className="font-serif text-28 font-semibold">Village Unhu</span>
+        </div>
+        <div className="flex flex-col gap-2">
+          <h1 className="font-serif text-32 font-medium">{title}</h1>
+          {intro && <p className="text-16 leading-normal text-muted wrap-anywhere">{intro}</p>}
         </div>
         {children}
       </div>
@@ -19,7 +25,7 @@ export function Screen({ title, children }) {
 }
 
 export function Loading() {
-  return <p role="status" className="p-8 text-center text-stone-700">Loading…</p>;
+  return <p role="status" className="p-12 text-center text-16 text-muted">Loading…</p>;
 }
 
 export function Button({ busy = false, type = 'button', children, ...props }) {
@@ -27,7 +33,7 @@ export function Button({ busy = false, type = 'button', children, ...props }) {
     <button
       type={type}
       disabled={busy}
-      className="min-h-12 w-full [font-family:inherit] cursor-pointer rounded-xl border-0 bg-emerald-800 px-5 py-3 text-lg font-semibold text-white hover:bg-emerald-900 disabled:cursor-wait disabled:opacity-60"
+      className="min-h-13 w-full cursor-pointer rounded-14 border-0 bg-primary px-7 font-sans text-17 font-semibold text-surface hover:bg-primary-dark disabled:cursor-wait disabled:opacity-60"
       {...props}
     >
       {busy ? 'Please wait…' : children}
@@ -35,22 +41,38 @@ export function Button({ busy = false, type = 'button', children, ...props }) {
   );
 }
 
-export function Notice({ tone = 'info', children }) {
-  const colours = tone === 'error' ? 'border-red-300 bg-red-50 text-red-900' : 'border-emerald-300 bg-emerald-50 text-emerald-950';
-  return <p role={tone === 'error' ? 'alert' : 'status'} className={`rounded-xl border px-4 py-3 ${colours}`}>{children}</p>;
+const ghost = 'inline-flex min-h-11 cursor-pointer items-center self-start rounded-10 border-0 bg-transparent px-3 font-sans text-15 font-semibold text-primary-dark no-underline hover:bg-ghost-hover';
+
+export function GhostLink({ to, children }) {
+  return <Link to={to} className={ghost}>{children}</Link>;
 }
 
-export function TextLink({ children }) {
-  return <p className="text-center text-emerald-800 [&_a]:inline-block [&_a]:py-3 [&_a]:font-semibold">{children}</p>;
+export function Notice({ tone = 'info', children }) {
+  const error = tone === 'error';
+  return (
+    <div
+      role={error ? 'alert' : 'status'}
+      className={`flex items-start gap-3.5 rounded-16 border px-5.5 py-4.5 ${error ? 'border-danger-line bg-danger-tint text-danger' : 'border-accent-line bg-accent text-primary-dark'}`}
+    >
+      <Icon name={error ? 'alert' : 'check'} size={24} />
+      <p className={`text-15 leading-normal wrap-anywhere ${error ? 'text-danger-ink' : 'text-ink-soft'}`}>{children}</p>
+    </div>
+  );
 }
 
 export function Field({ label, hint, ...props }) {
   const id = useId();
   return (
     <div className="flex flex-col gap-2">
-      <label htmlFor={id}>{label}</label>
-      <input id={id} aria-describedby={hint ? `${id}-hint` : undefined} required {...props} />
-      {hint && <p id={`${id}-hint`} className="text-sm text-stone-600">{hint}</p>}
+      <label htmlFor={id} className="text-15 font-semibold">{label}</label>
+      <input
+        id={id}
+        aria-describedby={hint ? `${id}-hint` : undefined}
+        required
+        className="min-h-12.5 w-full rounded-12 border border-line-strong bg-surface px-3.5 py-0 font-sans text-16 text-ink"
+        {...props}
+      />
+      {hint && <p id={`${id}-hint`} className="text-15 leading-normal text-muted">{hint}</p>}
     </div>
   );
 }
@@ -60,12 +82,7 @@ export function PasswordField(props) {
   return (
     <div className="flex flex-col gap-1">
       <Field type={visible ? 'text' : 'password'} autoCapitalize="none" autoCorrect="off" spellCheck={false} {...props} />
-      <button
-        type="button"
-        aria-pressed={visible}
-        onClick={() => setVisible(!visible)}
-        className="min-h-11 cursor-pointer text-base [font-family:inherit] self-start border-0 bg-transparent px-1 font-semibold text-emerald-800 underline"
-      >
+      <button type="button" aria-pressed={visible} onClick={() => setVisible(!visible)} className={ghost}>
         {visible ? 'Hide password' : 'Show password'}
       </button>
     </div>

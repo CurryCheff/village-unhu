@@ -1,8 +1,8 @@
 import React from 'react';
-import { Link, Navigate, useLocation } from 'react-router-dom';
+import { Navigate, useLocation } from 'react-router-dom';
 import { signIn } from '../data/auth';
 import { useAuth } from './AuthProvider';
-import { Button, Field, Loading, Notice, PasswordField, Screen, TextLink, useSubmit } from './ui';
+import { Button, Field, GhostLink, Loading, Notice, PasswordField, Screen, useSubmit } from './ui';
 
 export default function LoginPage() {
   const { session, sessionLoading, sessionEnded } = useAuth();
@@ -13,15 +13,15 @@ export default function LoginPage() {
   if (session) return <Navigate to={location.state?.from ?? '/dashboard'} replace />;
 
   return (
-    <Screen title="Log in">
-      {sessionEnded && !error && <Notice>You’ve been logged out to keep your account safe. Please log in again.</Notice>}
+    <Screen title="Welcome back" intro="Sign in to look after the Village Unhu website.">
+      {sessionEnded && !error && <Notice>You’ve been signed out to keep your account safe. Please sign in again.</Notice>}
       {error && <Notice tone="error">{error}</Notice>}
       <form onSubmit={submit} className="flex flex-col gap-5">
-        <Field label="Email" name="email" type="email" autoComplete="username" />
-        <PasswordField label="Password" name="password" autoComplete="current-password" />
-        <Button type="submit" busy={busy}>Log in</Button>
+        <Field label="Email" name="email" type="email" autoComplete="username" placeholder="you@example.com" />
+        <PasswordField label="Password" name="password" autoComplete="current-password" placeholder="Your password" />
+        <Button type="submit" busy={busy}>Sign in</Button>
       </form>
-      <TextLink><Link to="/forgot-password">Forgot your password?</Link></TextLink>
+      <GhostLink to="/forgot-password">Forgot password?</GhostLink>
     </Screen>
   );
 }
