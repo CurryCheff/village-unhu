@@ -7,7 +7,15 @@ import { site } from './content/site';
 
 const ApplyPage = React.lazy(() => import('./pages/ApplyPage'));
 const ArtistPage = React.lazy(() => import('./pages/ArtistPage'));
-const DashboardPage = React.lazy(() => import('./dashboard/DashboardPage'));
+
+// The login screens and dashboard share one bundle, separate from the public pages.
+const lazyDashboard = (name) => React.lazy(() => import('./dashboard').then((module) => ({ default: module[name] })));
+const DashboardLayout = lazyDashboard('DashboardLayout');
+const DashboardPage = lazyDashboard('DashboardPage');
+const ForgotPasswordPage = lazyDashboard('ForgotPasswordPage');
+const LoginPage = lazyDashboard('LoginPage');
+const ProtectedRoute = lazyDashboard('ProtectedRoute');
+const SetPasswordPage = lazyDashboard('SetPasswordPage');
 
 function JsonLd({ data }) {
   return <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(data) }} />;
@@ -65,14 +73,14 @@ export default function App() {
             </Suspense>
           )}
         />
-        <Route
-          path="/dashboard/*"
-          element={(
-            <Suspense fallback={null}>
-              <DashboardPage />
-            </Suspense>
-          )}
-        />
+        <Route element={<Suspense fallback={null}><DashboardLayout /></Suspense>}>
+          <Route path="/login" element={<LoginPage />} />
+          <Route path="/forgot-password" element={<ForgotPasswordPage />} />
+          <Route path="/dashboard/set-password" element={<SetPasswordPage />} />
+          <Route element={<ProtectedRoute />}>
+            <Route path="/dashboard/*" element={<DashboardPage />} />
+          </Route>
+        </Route>
         <Route path="*" element={<NotFoundPage />} />
       </Routes>
     </>
