@@ -20,7 +20,7 @@ export default function SetPasswordPage() {
       setError('The two passwords don’t match. Please type them again.');
       return;
     }
-    await setPassword(password);
+    await setPassword(password, session);
     navigate('/dashboard', { replace: true });
   });
 

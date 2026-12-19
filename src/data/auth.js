@@ -34,7 +34,11 @@ export async function sendPasswordReset(email) {
   }));
 }
 
-export async function setPassword(password) {
+// A phone browser can lose its saved login while the page is open, so put it back from the
+// session the page still holds. Supabase refuses it if it has really ended.
+export async function setPassword(password, session) {
+  const saved = unwrap(await supabase.auth.getSession());
+  if (!saved.session) unwrap(await supabase.auth.setSession(session));
   unwrap(await supabase.auth.updateUser({ password }));
 }
 
