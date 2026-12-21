@@ -172,16 +172,6 @@ export const site = {
       description: '[TODO: brief work note]',
     },
   ],
-  artists: [
-    {
-      slug: 'artist-name',
-      name: '[TODO: artist name]',
-      discipline: '[TODO: discipline]',
-      bio: '[TODO: artist bio]',
-      quote: '[TODO: short artist quote]',
-      works: [],
-    },
-  ],
   faq: [
     {
       question: 'Can I visit without booking?',
@@ -352,7 +342,6 @@ export const visitInfo = site.visit;
 export const teamMembers = site.team;
 export const testimonialList = site.testimonials;
 export const supportOptions = site.supportOptions;
-export const artistList = site.artists;
 export const longTableInfo = site.longTable;
 export const contactInfo = site.contact;
 export const whatsappMessages = site.whatsappMessages;

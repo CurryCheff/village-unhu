@@ -1,10 +1,14 @@
 import React from 'react';
 import { Link, useParams } from 'react-router-dom';
-import { artistList } from '../content/site';
+import PageSkeleton from '../components/skeleton/PageSkeleton';
+import { usePublicArtists } from '../hooks/usePublicArtists';
 
 export default function ArtistPage() {
   const { slug } = useParams();
-  const artist = artistList.find((entry) => entry.slug === slug);
+  const { artists, loading } = usePublicArtists();
+  const artist = artists.find((entry) => entry.slug === slug);
+
+  if (!artist && loading) return <PageSkeleton variant="artist" />;
 
   if (!artist) {
     return (
@@ -29,10 +33,9 @@ export default function ArtistPage() {
             <p>{artist.discipline}</p>
           </div>
         </div>
-        <blockquote className="artist-quote">“{artist.quote}”</blockquote>
-        <p>{artist.bio}</p>
+        {artist.bio && <p>{artist.bio}</p>}
         <div className="artist-works">
-          {artist.works.length ? artist.works.map((work) => <div key={work.title} className="artist-work"><h3>{work.title}</h3><p>{work.description}</p></div>) : <div className="artist-work"><h3>Works coming soon</h3><p>[TODO: add artist work notes]</p></div>}
+          <div className="artist-work"><h3>Works coming soon</h3></div>
         </div>
         <Link className="btn btn--ghost" to="/">Back to gallery</Link>
       </section>
