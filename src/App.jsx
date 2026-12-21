@@ -13,7 +13,9 @@ const lazyDashboard = (name) => React.lazy(() => import('./dashboard').then((mod
 const DashboardLayout = lazyDashboard('DashboardLayout');
 const DashboardPage = lazyDashboard('DashboardPage');
 const ForgotPasswordPage = lazyDashboard('ForgotPasswordPage');
+const InvitePage = lazyDashboard('InvitePage');
 const LoginPage = lazyDashboard('LoginPage');
+const OwnerRoute = lazyDashboard('OwnerRoute');
 const ProtectedRoute = lazyDashboard('ProtectedRoute');
 const SetPasswordPage = lazyDashboard('SetPasswordPage');
 
@@ -79,6 +81,9 @@ export default function App() {
           <Route path="/dashboard/set-password" element={<SetPasswordPage />} />
           <Route element={<ProtectedRoute />}>
             <Route path="/dashboard/*" element={<DashboardPage />} />
+            <Route element={<OwnerRoute />}>
+              <Route path="/dashboard/invite" element={<InvitePage />} />
+            </Route>
           </Route>
         </Route>
         <Route path="*" element={<NotFoundPage />} />

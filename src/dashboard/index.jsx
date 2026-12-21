@@ -18,6 +18,7 @@ export function DashboardLayout() {
 
 export { default as DashboardPage } from './DashboardPage';
 export { default as ForgotPasswordPage } from './ForgotPasswordPage';
+export { default as InvitePage } from './InvitePage';
 export { default as LoginPage } from './LoginPage';
-export { default as ProtectedRoute } from './ProtectedRoute';
+export { OwnerRoute, default as ProtectedRoute } from './ProtectedRoute';
 export { default as SetPasswordPage } from './SetPasswordPage';

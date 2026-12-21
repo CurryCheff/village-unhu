@@ -1,4 +1,4 @@
-import React, { useId, useState } from 'react';
+import React, { useId, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { errorMessage } from './authMessages';
 import Icon from './icons';
@@ -96,10 +96,12 @@ export function PasswordField(props) {
 export function useSubmit(action) {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
+  const running = useRef(false);
 
   async function submit(event) {
     event.preventDefault();
-    if (busy) return;
+    if (running.current) return;
+    running.current = true;
     setError('');
     setBusy(true);
     try {
@@ -107,6 +109,7 @@ export function useSubmit(action) {
     } catch (failure) {
       setError(errorMessage(failure));
     } finally {
+      running.current = false;
       setBusy(false);
     }
   }

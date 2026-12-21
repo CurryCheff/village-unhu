@@ -29,3 +29,10 @@ export default function ProtectedRoute() {
   }
   return <Shell><Outlet /></Shell>;
 }
+
+// Hides owner screens from artists. The invite-artist function and Row Level Security are what
+// actually stop an artist; this only keeps them away from a screen that would refuse them.
+export function OwnerRoute() {
+  const { role } = useAuth();
+  return role === 'owner' ? <Outlet /> : <Navigate to="/dashboard" replace />;
+}

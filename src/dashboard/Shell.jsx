@@ -6,6 +6,8 @@ import { Notice, useSubmit } from './ui';
 
 const navItem = 'press flex min-h-12 w-full cursor-pointer items-center gap-3 rounded-12 border-0 px-3.5 text-left font-sans text-16 no-underline hover:bg-nav-hover active:bg-accent';
 
+const navLinkClass = ({ isActive }) => `${navItem} ${isActive ? 'bg-accent font-semibold text-primary-dark' : 'bg-transparent text-ink'}`;
+
 export function SignOutButton() {
   const { logOut } = useAuth();
   const { busy, error, submit } = useSubmit(logOut);
@@ -36,10 +38,16 @@ export default function Shell({ children }) {
           <span className="flex text-primary"><Icon name="leaf" size={30} /></span>
           <span className="font-serif text-22 font-semibold">Village Unhu</span>
         </div>
-        <NavLink to="/dashboard" className={`${navItem} bg-accent font-semibold text-primary-dark`}>
+        <NavLink to="/dashboard" end className={navLinkClass}>
           <Icon name="home" />
           Home
         </NavLink>
+        {role === 'owner' && (
+          <NavLink to="/dashboard/invite" className={navLinkClass}>
+            <Icon name="invite" />
+            Invite an artist
+          </NavLink>
+        )}
         <div className="flex-1" />
         <div className="mt-4 flex items-center gap-3 border-0 border-t border-line p-3.5">
           <div aria-hidden="true" className="flex size-10 shrink-0 items-center justify-center rounded-full bg-avatar text-14 font-semibold text-avatar-ink uppercase">{initials}</div>

@@ -14,6 +14,19 @@ const messages = {
   over_email_send_rate_limit: 'Too many emails have been sent. Please wait an hour, then try again.',
   over_request_rate_limit: 'Too many tries. Please wait a few minutes, then try again.',
   session_not_found: 'Your link has run out. Please ask for a new one.',
+  // From the invite-artist function (src/data/invite.js).
+  not_signed_in: 'Your session has ended. Please sign out, sign in again and try once more.',
+  invalid_session: 'Your session has ended. Please sign out, sign in again and try once more.',
+  not_owner: 'Only the owner can invite artists.',
+  email_exists: 'That email address has already been invited or already has an account.',
+  artist_limit_reached: 'There are already 15 artists on the website. Hide one before inviting another.',
+  email_rate_limited: 'Too many emails sent. Try again in an hour.',
+  email_not_authorized: 'Invites can’t go to that address yet. Until the website has its own email set up, they only reach members of the Supabase team.',
+  invalid_email: 'That email address doesn’t look right. Check it and try again.',
+  invalid_display_name: 'Please enter the artist’s name, using at least one letter or number.',
+  invite_failed: 'The invite email couldn’t be sent. Please try again in a few minutes.',
+  save_failed: 'The invite didn’t go through, and nothing was saved. Please try again.',
+  network: 'We couldn’t reach the server. Check your internet connection and try again. If it then says the email was already invited, the first try worked.',
 };
 
 export function errorMessage(error) {
