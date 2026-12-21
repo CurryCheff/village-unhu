@@ -1,11 +1,23 @@
-// Cloudflare Workers static assets: serves the Vite build output. There's no Worker script.
+// Cloudflare Workers static assets: serves the Vite build output.
 // Docs: https://developers.cloudflare.com/workers/static-assets/routing/single-page-application/
 {
   "name": "village-unhu",
   "compatibility_date": "2026-12-17",
+  // Only adds the daily keep-alive below; files and pages are still served from ./dist.
+  "main": "keep-alive.js",
   "assets": {
     "directory": "./dist",
+    "binding": "ASSETS",
     // Unknown paths (/apply, /artists/<slug>, /dashboard/...) return index.html so React Router can handle them.
     "not_found_handling": "single-page-application"
+  },
+  // Every day at 06:00 UTC (08:00 Zimbabwe). Supabase pauses free projects after a week with too few database requests.
+  "triggers": { "crons": ["0 6 * * *"] },
+  // Keeps the Worker's logs, so a failed keep-alive run can be seen in the Cloudflare dashboard.
+  "observability": { "enabled": true },
+  // Public values only (the same ones the site's JavaScript already contains). Never put sb_secret_ here.
+  "vars": {
+    "SUPABASE_URL": "https://daqtapmlcexgeawackgw.supabase.co",
+    "SUPABASE_PUBLISHABLE_KEY": "sb_publishable_CnG07BQljRTjCXxBO8wQXQ_38hHS0ln"
   }
 }
