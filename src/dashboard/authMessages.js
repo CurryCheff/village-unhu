@@ -14,6 +14,7 @@ const messages = {
   over_email_send_rate_limit: 'Too many emails have been sent. Please wait an hour, then try again.',
   over_request_rate_limit: 'Too many tries. Please wait a few minutes, then try again.',
   session_not_found: 'Your link has run out. Please ask for a new one.',
+  reauthentication_needed: 'For your security, this link has expired. Please sign out, then use Forgot password on the sign-in page to get a new link.',
   // From the invite-artist function (src/data/invite.js).
   not_signed_in: 'Your session has ended. Please sign out, sign in again and try once more.',
   invalid_session: 'Your session has ended. Please sign out, sign in again and try once more.',
