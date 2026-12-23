@@ -6,3 +6,11 @@ dist/
 !.env.example
 .DS_Store
 .wrangler/
+
+# Private notes and backups: this repo is public. Never ignore *.sql as a whole (migrations are tracked).
+PROJECT-MEMORY.md
+village-unhu-HANDOVER.md
+*.sparsebundle
+data.sql
+schema.sql
+roles.sql
