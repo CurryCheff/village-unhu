@@ -19,15 +19,5 @@ export function validatePhone(value, required = false) {
 }
 
 export function stripPhoneForTel(value = '') {
-  const trimmed = String(value ?? '').trim();
-  if (!trimmed || trimmed.startsWith('[TODO')) return '';
-
-  return trimmed.replace(/[\s().-]/g, '');
-}
-
-export function stripPhoneForWhatsApp(value = '') {
-  const trimmed = String(value ?? '').trim();
-  if (!trimmed || trimmed.startsWith('[TODO')) return '';
-
-  return trimmed.replace(/\D/g, '');
+  return String(value ?? '').trim().replace(/[\s().-]/g, '');
 }

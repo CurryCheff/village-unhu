@@ -11,7 +11,7 @@ function WhatsAppIcon() {
 
 export default function WhatsAppChooser({ number, messages = [] }) {
   const cleanNumber = typeof number === 'string' ? number.trim() : '';
-  if (!cleanNumber || cleanNumber.startsWith('[TODO')) return null;
+  if (!cleanNumber) return null;
 
   return (
     <div className="whatsapp-chooser" aria-label="WhatsApp contact options">

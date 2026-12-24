@@ -16,7 +16,7 @@ export default function WhatsAppFab({ number, messages = [] }) {
   const previousFocusRef = useRef(null);
 
   const cleanNumber = typeof number === 'string' ? number.trim() : '';
-  if (!cleanNumber || cleanNumber.startsWith('[TODO')) return null;
+  if (!cleanNumber) return null;
 
   useEffect(() => {
     if (!open) return undefined;

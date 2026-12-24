@@ -1,16 +1,15 @@
 import React from 'react';
-import { testimonialList } from '../content/site';
+import { site } from '../content/site';
 
 export default function Testimonials() {
-  const entries = testimonialList.filter((quote) => !String(quote.quote).startsWith('[TODO'));
-  if (!entries.length) return null;
+  if (!site.testimonials.length) return null;
 
   return (
     <section className="proof-block" aria-labelledby="testimonials-title">
       <p className="label">What people say</p>
       <h3 id="testimonials-title">Community notes</h3>
       <div className="proof-grid">
-        {entries.map((entry) => (
+        {site.testimonials.map((entry) => (
           <blockquote key={entry.name} className="proof-card">
             <p>“{entry.quote}”</p>
             <footer>{entry.name}</footer>

@@ -2,7 +2,7 @@ let hasWarned = false;
 
 export function buildWhatsAppLink(number, message = '') {
   const rawValue = typeof number === 'string' ? number.trim() : '';
-  if (!rawValue || rawValue.startsWith('[TODO')) {
+  if (!rawValue) {
     if (import.meta.env && import.meta.env.DEV && !hasWarned) {
       console.warn('WhatsApp number not set in site.ts');
       hasWarned = true;
