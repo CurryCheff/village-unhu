@@ -25,19 +25,14 @@ export async function signOut() {
 }
 
 export async function sendPasswordReset(email) {
-  unwrap(await supabase.auth.resetPasswordForEmail(email, {
-    redirectTo: `${window.location.origin}/dashboard/set-password`,
-  }));
+  unwrap(await supabase.auth.resetPasswordForEmail(email));
 }
 
-// Reads #token_hash=...&type=... from the emails that link straight to our page. Returns null when
-// there is no such link, and { valid: false } when it isn't a complete invite or reset link.
-// Links through Supabase's own page come back with a login (access_token), which the Supabase
-// client picks up by itself, or with an error when they are used up or too old.
+// Reads #token_hash=...&type=... from invite and reset emails. Returns null when the address has
+// neither, and { valid: false } when it isn't a complete invite or reset link.
 export function readEmailLink(hash) {
   const params = new URLSearchParams(hash.slice(1));
-  if (params.has('access_token')) return null;
-  if (!['token_hash', 'type', 'error'].some((key) => params.has(key))) return null;
+  if (!params.has('token_hash') && !params.has('type')) return null;
   const tokenHash = params.get('token_hash');
   const type = params.get('type');
   return { tokenHash, type, valid: Boolean(tokenHash) && ['invite', 'recovery'].includes(type) };

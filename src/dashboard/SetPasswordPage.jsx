@@ -8,8 +8,8 @@ import { Button, GhostLink, Loading, Notice, PasswordField, Screen, useSubmit } 
 // Supabase's answers when a link is used, too old or damaged. Anything else is worth another try.
 const DEAD_LINK_CODES = ['otp_expired', 'validation_failed'];
 
-// Where invite and reset emails land. A link with a token is only used up when the person presses
-// Save. The older links log the person in as they open, so all that is left is the password.
+// Where invite and reset emails land. The link is only used up when the person presses Save.
+// Without a link, the person who is signed in sets their own password.
 export default function SetPasswordPage() {
   const { session, sessionLoading } = useAuth();
   const navigate = useNavigate();

@@ -125,10 +125,8 @@ Deno.serve(async (req) => {
   }
   const slug = pickFreeSlug(baseSlug, (similar ?? []).map((row) => row.slug));
 
-  // 3. Invite, then save. The invite link lands on the dashboard's set-password screen.
-  const { data: invited, error: inviteError } = await admin.auth.admin.inviteUserByEmail(input.email, {
-    redirectTo: origin ? `${origin}/dashboard/set-password` : undefined,
-  });
+  // 3. Invite, then save. The email template links to the dashboard's set-password screen.
+  const { data: invited, error: inviteError } = await admin.auth.admin.inviteUserByEmail(input.email);
   if (inviteError || !invited.user) {
     if (inviteError?.code === 'email_exists' || inviteError?.code === 'user_already_exists') {
       return fail(409, 'email_exists', 'That email address already has an account.', origin);
