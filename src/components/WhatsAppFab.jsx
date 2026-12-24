@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
+import { PHONE_QUERY } from '../utils/phoneQuery';
 import { buildWhatsAppLink } from '../utils/whatsapp';
 
 function WhatsAppIcon() {
@@ -17,6 +18,66 @@ export default function WhatsAppFab({ number, messages = [] }) {
 
   const cleanNumber = typeof number === 'string' ? number.trim() : '';
   if (!cleanNumber) return null;
+
+  // On phones, hide the button while it would sit on top of a link, a form field or a card title.
+  useEffect(() => {
+    let frame = 0;
+
+    const checkObstruction = () => {
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(() => {
+        const button = buttonRef.current;
+        if (!button) return;
+        if (!window.matchMedia(PHONE_QUERY).matches) {
+          button.classList.remove('is-obscured');
+          return;
+        }
+
+        const bounds = button.getBoundingClientRect();
+        const overlaps = (rect) => (
+          rect.left < bounds.right
+          && rect.right > bounds.left
+          && rect.top < bounds.bottom
+          && rect.bottom > bounds.top
+        );
+        const controls = Array.from(document.querySelectorAll(
+          'button:not(.whatsapp-fab), a[href], input, textarea, select'
+        ));
+        const controlOverlap = controls.some((element) => {
+          if (element.closest('.whatsapp-fab__popover')) return false;
+          const rect = element.getBoundingClientRect();
+          return rect.bottom > 0 && rect.top < window.innerHeight && overlaps(rect);
+        });
+        const cardTextOverlap = Array.from(document.querySelectorAll('.card__title')).some((element) => {
+          const elementRect = element.getBoundingClientRect();
+          if (
+            elementRect.right <= bounds.left
+            || elementRect.left >= bounds.right
+            || elementRect.bottom <= bounds.top
+            || elementRect.top >= bounds.bottom
+          ) return false;
+          const range = document.createRange();
+          range.selectNodeContents(element);
+          return Array.from(range.getClientRects()).some((rect) => overlaps(rect));
+        });
+
+        button.classList.toggle('is-obscured', controlOverlap || cardTextOverlap);
+      });
+    };
+
+    checkObstruction();
+    window.addEventListener('scroll', checkObstruction, { passive: true });
+    window.addEventListener('resize', checkObstruction);
+    const resizeObserver = new ResizeObserver(checkObstruction);
+    resizeObserver.observe(document.body);
+
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener('scroll', checkObstruction);
+      window.removeEventListener('resize', checkObstruction);
+      resizeObserver.disconnect();
+    };
+  }, []);
 
   useEffect(() => {
     if (!open) return undefined;

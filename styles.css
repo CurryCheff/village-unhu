@@ -45,6 +45,7 @@ body {
   font-size: var(--fs-body);
   line-height: 1.65;
   overflow-x: hidden;
+  padding-inline: env(safe-area-inset-left) env(safe-area-inset-right); /* clear of the notch when a phone is sideways */
   -webkit-font-smoothing: antialiased;
 }
 body::before {
@@ -458,7 +459,7 @@ input:focus-visible, select:focus-visible, textarea:focus-visible { border-color
 .whatsapp-chooser__blank { margin-top: 1rem; }
 .whatsapp-chooser__item:focus-visible, .whatsapp-chooser__blank:focus-visible, .whatsapp-popover__list a:focus-visible, .card__link--secondary:focus-visible, .whatsapp-fab:focus-visible { outline: 3px solid var(--green); outline-offset: 3px; }
 
-.whatsapp-fab { position: fixed; right: 1rem; bottom: 1rem; z-index: 40; display: grid; place-items: center; width: 3.5rem; height: 3.5rem; border: 0; border-radius: 50%; background: var(--purple); color: var(--bg); box-shadow: 0 1rem 2rem rgba(27, 19, 38, .2); cursor: pointer; }
+.whatsapp-fab { position: fixed; right: calc(1rem + env(safe-area-inset-right)); bottom: calc(1rem + env(safe-area-inset-bottom)); z-index: 40; display: grid; place-items: center; width: 3.5rem; height: 3.5rem; border: 0; border-radius: 50%; background: var(--purple); color: var(--bg); box-shadow: 0 1rem 2rem rgba(27, 19, 38, .2); cursor: pointer; }
 .whatsapp-fab svg { width: 1.5rem; height: 1.5rem; }
 .whatsapp-fab__popover {
   position: fixed; right: 1rem; bottom: 5.9rem; z-index: 45;
@@ -487,7 +488,7 @@ input:focus-visible, select:focus-visible, textarea:focus-visible { border-color
 @media (max-width: 767px) {
   .whatsapp-chooser__list { display: grid; grid-template-columns: 1fr; }
   .whatsapp-chooser__item, .whatsapp-chooser__blank { width: 100%; }
-  .whatsapp-fab { right: .75rem; bottom: .75rem; }
+  .whatsapp-fab { right: calc(.75rem + env(safe-area-inset-right)); bottom: calc(.75rem + env(safe-area-inset-bottom)); }
   .whatsapp-fab__popover {
     left: .75rem;
     right: .75rem;
@@ -608,6 +609,7 @@ input:focus-visible, select:focus-visible, textarea:focus-visible { border-color
 
 .field {
   display: grid;
+  align-content: start;
   gap: .45rem;
 }
 
@@ -898,22 +900,42 @@ input:focus-visible, select:focus-visible, textarea:focus-visible { border-color
     padding: .55rem 1rem;
     font-size: .65rem;
   }
-  .site-header {
-    gap: .75rem;
-    padding: .7rem .9rem;
-  }
-  .brand--wordmark { width: 9rem; }
-  .nav-toggle {
-    padding: .5rem .85rem;
-    font-size: .95rem;
-  }
-  .form { grid-template-columns: 1fr; }
+  .nav-toggle { font-size: .95rem; }
+  .form, .apply-form { grid-template-columns: 1fr; }
   .facts div { grid-template-columns: 1fr; gap: .2rem; }
   .btn { width: 100%; }
-  .hero__blob--purple { right: 4vw; bottom: 3%; }
-  .hero__blob--green { width: clamp(10rem, 50vw, 14rem); right: -10vw; top: 1.5rem; }
   .gallery-carousel__controls p { display: none; }
   .gallery-carousel__controls { justify-content: flex-end; }
   .section, .hero, .site-footer { padding-inline: 1rem; }
   .hero__actions .btn { width: 100%; }
+}
+
+@media (max-width: 30rem) {
+  .visit-grid { grid-template-columns: 1fr; }
+  .visit-card a { overflow-wrap: anywhere; }
+}
+
+/* Phones, upright or sideways: a slim header above the announcements, which slides away when
+   scrolling down. Keep the query in step with src/utils/phoneQuery.js. */
+.safe-area-strip { display: none; }
+@media (max-width: 767px), (max-width: 56rem) and (max-height: 30rem) {
+  html { scroll-padding-top: calc(3.0625rem + env(safe-area-inset-top)); }
+  #root:has(> .site-header) { display: flex; flex-direction: column; } /* home page only, for order below */
+  .safe-area-strip {
+    display: block; position: fixed; z-index: 110; top: 0; inset-inline: 0;
+    height: env(safe-area-inset-top); background: var(--bg); pointer-events: none;
+  }
+  .site-header {
+    order: -1; top: env(safe-area-inset-top); gap: .75rem; padding: .125rem .9rem;
+    background: var(--bg); backdrop-filter: none; transition: transform .22s var(--ease);
+  }
+  .site-header.is-hidden:not(:focus-within) { transform: translateY(calc(-100% - env(safe-area-inset-top))); }
+  .brand--wordmark { width: 8.25rem; }
+  .nav-toggle { min-width: 44px; min-height: 44px; padding: .35rem .7rem; }
+  .hero { isolation: isolate; }
+  .hero__blob { z-index: 0; pointer-events: none; }
+  .hero > :not(.hero__blob) { position: relative; z-index: 1; }
+  .hero__blob--purple { display: none; }
+  .hero__blob--green { width: clamp(8rem, 38vw, 10rem); right: -6rem; top: -4rem; }
+  .whatsapp-fab.is-obscured { visibility: hidden; pointer-events: none; }
 }
