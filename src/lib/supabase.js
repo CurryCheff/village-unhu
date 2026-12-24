@@ -18,4 +18,4 @@ if (publishableKey.startsWith('sb_secret_')) {
   throw new Error('VITE_SUPABASE_PUBLISHABLE_KEY holds a secret key. Use the sb_publishable_ key; the secret key belongs only in Edge Functions.');
 }
 
-export const supabase = createClient(url, publishableKey);
+export const supabase = createClient(url, publishableKey, { auth: { detectSessionInUrl: false } });
